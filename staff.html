@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 자위소방대 · 직원용 체험</title>
+<meta name="description" content="오늘의 자위소방대 직원용 휴대폰 체험 화면(시제품, 가상 데이터)">
+<style>
+:root{
+  --bg:#F4F2EC; --card:#FFFFFF; --ink:#15202A; --sub:#4A5663; --line:#DDD7CC;
+  --main:#0B5C8A; --main-ink:#FFFFFF; --ok:#1E7A4C; --ok-bg:#E6F3EC;
+  --fire:#C0392B; --fire-bg:#FDECEA; --warn:#8A5A00; --warn-bg:#FFF4DA;
+  --fs:20px;
+}
+:root[data-size="2"]{--fs:24px}
+:root[data-size="3"]{--fs:29px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:var(--fs);line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.top .ttl{flex:1;min-width:0;font-weight:800;font-size:16px;line-height:1.25;white-space:nowrap}
+.top .ttl small{display:block;font-weight:500;color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.sz{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.sz button{border:0;background:#fff;color:var(--ink);font-weight:800;min-width:44px;min-height:44px;padding:0 8px;font-size:17px;cursor:pointer}
+.sz button+button{border-left:2px solid var(--line)}
+.sz button[aria-pressed="true"]{background:var(--main);color:#fff}
+.sz .b2{font-size:20px}.sz .b3{font-size:23px}
+.say{border:2px solid var(--line);background:#fff;border-radius:12px;min-width:48px;min-height:48px;font-size:22px;cursor:pointer}
+.say[aria-pressed="true"]{background:var(--warn-bg);border-color:var(--warn)}
+main{flex:1;padding:16px 0 8px}
+h1{font-size:1.25em;line-height:1.3;margin:4px 0 12px}
+p{margin:0 0 12px}
+.sub{color:var(--sub);font-size:.85em}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85em;color:var(--sub);margin-bottom:10px}
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.8em;font-weight:800;background:var(--warn-bg);color:var(--warn)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.fire{background:var(--fire);color:#fff}
+.line{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.line:first-of-type{border-top:0}
+.k{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.h{font-weight:800}
+.d{color:var(--sub);font-size:.9em}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.btn{width:100%;min-height:60px;border-radius:16px;border:2px solid var(--main);background:#fff;color:var(--main);font-weight:800;font-size:1em;padding:10px 14px;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--main);color:var(--main-ink)}
+.btn.fire{background:var(--fire);border-color:var(--fire);color:#fff}
+.btn.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.btn:focus-visible,.sz button:focus-visible,.say:focus-visible{outline:4px solid #F2B705;outline-offset:2px}
+.pick{display:flex;flex-direction:column;gap:12px}
+.pick button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.pick button b{display:block}
+.pick .p1{font-size:20px}.pick .p2{font-size:24px}.pick .p3{font-size:29px}
+.fireMode{background:var(--fire-bg)}
+.fireMode .card{border-color:var(--fire)}
+.fireMode .k{background:var(--fire)}
+.banner{background:var(--fire);color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;margin-bottom:12px}
+.banner small{display:block;font-weight:500;opacity:.9}
+.note{background:var(--ok-bg);color:var(--ok);border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:12px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.clock{font-variant-numeric:tabular-nums;font-size:1.6em;font-weight:800;text-align:center;margin:6px 0 10px;color:var(--fire)}
+footer{border-top:1px solid var(--line);padding:12px 0 20px;font-size:15px;color:var(--sub);line-height:1.5}
+footer a{color:var(--main);font-weight:700}
+.tag{display:inline-block;background:#1B2433;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;margin-right:6px}
+@media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <div class="ttl">오늘의 자위소방대<small>가상 ○○요양원 · 직원용</small></div>
+    <div class="sz" role="group" aria-label="글씨 크기">
+      <button class="b1" data-size="1" aria-label="글씨 보통">가</button>
+      <button class="b2" data-size="2" aria-label="글씨 크게">가+</button>
+      <button class="b3" data-size="3" aria-label="글씨 아주 크게">가++</button>
+    </div>
+    <button class="say" id="say" aria-label="소리로 읽어 주기" aria-pressed="false" hidden>🔈</button>
+  </div>
+  <main id="main" aria-live="polite"></main>
+  <footer>
+    <span class="tag">시제품</span>가상 시설·가상 인물·가상 데이터입니다. 누른 내용은 이 휴대폰 밖으로 보내지 않습니다.<br>
+    관리자·소방 화면까지 보려면 → <a href="./">전체 시제품 보기</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+  };
+  var LINES = [
+    { h:'알린다', d:'경보가 울리면 사무실(윤○○)에 알리고, 119 신고를 확인합니다.' },
+    { h:'막는다 · 간다', d:'불난 쪽 문을 닫고 2층 서편 복도로 갑니다. 소화기는 복도 가운데에 있습니다.' },
+    { h:'옮긴다', d:'201~204호 어르신을 방화문 너머 동편 구획으로 옮깁니다. 혼자 걸으시는 분 먼저, 그다음 부축·휠체어, 마지막으로 침상(대피용 매트는 복도 벽장).' }
+  ];
+  var S = { screen:'start', checkedIn:false, confirmedAt:null, fireStart:null, arrivedSec:null, swapSent:false };
+  var timer = null;
+  var main = document.getElementById('main');
+  var sayBtn = document.getElementById('say');
+  var canSpeak = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+
+  function now(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function setSize(n){
+    document.documentElement.setAttribute('data-size', String(n));
+    store.set('ojs-size', String(n));
+    var bs = document.querySelectorAll('.sz button');
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-size')===String(n) ? 'true':'false');
+  }
+  function speak(text){
+    if (!canSpeak) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.95;
+      sayBtn.setAttribute('aria-pressed','true');
+      u.onend = u.onerror = function(){ sayBtn.setAttribute('aria-pressed','false'); };
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+  function linesText(prefix){
+    var t = prefix ? prefix+' ' : '';
+    for (var i=0;i<LINES.length;i++) t += (i+1)+'번, '+LINES[i].h+'. '+LINES[i].d+' ';
+    return t;
+  }
+  function linesHtml(){
+    var h = '';
+    for (var i=0;i<LINES.length;i++) h += '<div class="line"><span class="k">'+(i+1)+'</span><div><div class="h">'+esc(LINES[i].h)+'</div><div class="d">'+esc(LINES[i].d)+'</div></div></div>';
+    return h;
+  }
+
+  var SCREENS = {
+    start: function(){
+      return { speak:'글씨 크기를 골라 주세요. 보통, 크게, 아주 크게 중에서 고르시면 됩니다.',
+        html:'<h1>글씨 크기를 골라 주세요</h1><p class="sub">한 번 고르면 이 휴대폰이 기억합니다. 위의 가 · 가+ · 가++ 로 언제든 바꿀 수 있습니다.</p>'+
+        '<div class="pick">'+
+        '<button class="p1" data-act="pick" data-n="1"><b>보통</b>오늘 내 임무</button>'+
+        '<button class="p2" data-act="pick" data-n="2"><b>크게</b>오늘 내 임무</button>'+
+        '<button class="p3" data-act="pick" data-n="3"><b>아주 크게</b>오늘 내 임무</button>'+
+        '</div>' };
+    },
+    door: function(){
+      return { speak:'야간 근무, 출근 전입니다. 출근을 누르면 오늘 내 임무가 나옵니다.',
+        html:'<div class="card"><div class="who"><span>김○○ 요양보호사</span><span class="chip">출근 전</span></div>'+
+        '<h1>야간 근무 · 2층</h1><p class="sub">출근을 누르면 오늘 내 임무가 세 줄로 나옵니다.</p></div>'+
+        '<div class="btns"><button class="btn main" data-act="checkin">출근</button></div>' };
+    },
+    duty: function(){
+      var done = !!S.confirmedAt;
+      var html = '<div class="card"><div class="who"><span>야간 근무 · 출근 '+esc(S.checkedInAt)+'</span>'+
+        (done ? '<span class="chip ok">확인함</span>' : '<span class="chip">임무 3</span>')+'</div>'+
+        '<h1>오늘 내 임무</h1>'+linesHtml()+'</div>';
+      if (!done){
+        html += '<div class="btns"><button class="btn main" data-act="confirm">임무 확인했습니다</button></div>';
+      } else {
+        html += '<div class="note">확인함 · '+esc(S.confirmedAt)+' (시연 기록)</div>'+
+          '<div class="btns"><button class="btn fire" data-act="fire">화재 연습 해 보기</button>'+
+          '<button class="btn" data-act="swap">오늘 못 나와요 (근무 바꾸기)</button></div>';
+      }
+      return { speak: linesText('오늘 내 임무입니다.'), html: html };
+    },
+    fire: function(){
+      var arrived = S.arrivedSec !== null;
+      var html = '<div class="banner">화재 연습 · 실제 화재가 아닙니다<small>매일 출근 때 본 바로 그 임무입니다.</small></div>'+
+        '<div class="card"><h1>지금 내 임무</h1>'+linesHtml()+'</div>';
+      if (!arrived){
+        html += '<div class="clock" id="clock">0초</div><div class="btns"><button class="btn fire" data-act="arrive">위치에 도착했습니다</button></div>';
+      } else {
+        html += '<div class="note">도착 기록 · 걸린 시간 '+S.arrivedSec+'초 (연습)</div>'+
+          '<p class="sub">실제 서비스에서는 이 시간이 훈련 기록으로 남아 관리자 화면과 소방계획서 서식에 쓰입니다.</p>'+
+          '<div class="btns"><button class="btn main" data-act="home">처음 화면으로</button></div>';
+      }
+      return { speak: arrived ? '도착이 기록되었습니다. 걸린 시간 '+S.arrivedSec+'초입니다.' : linesText('화재 연습입니다. 실제 화재가 아닙니다.'), html: html, fireMode:true };
+    },
+    swap: function(){
+      var html;
+      if (!S.swapSent){
+        html = '<div class="card"><h1>오늘 못 나오시나요?</h1><p>사유는 적지 않아도 됩니다. 요청을 보내면 관리자가 대신 맡을 분을 정합니다.</p>'+
+          '<p class="sub">대신 맡을 분이 정해지면, 그분 휴대폰의 임무 카드가 바뀝니다.</p></div>'+
+          '<div class="btns"><button class="btn main" data-act="swapSend">요청 보내기</button><button class="btn" data-act="back">돌아가기</button></div>';
+      } else {
+        html = '<div class="note warn">관리자 송○○ 님에게 요청이 갔습니다 (시연)</div>'+
+          '<div class="card"><p>대신 맡을 분이 정해지면 알림이 옵니다. 그분이 출근하면 <b>2층 201~204호 피난유도</b>가 임무 카드에 표시됩니다.</p></div>'+
+          '<div class="btns"><button class="btn main" data-act="home">처음 화면으로</button></div>';
+      }
+      return { speak: S.swapSent ? '관리자에게 요청이 갔습니다. 대신 맡을 분이 정해지면 알림이 옵니다.' : '오늘 못 나오시나요? 사유는 적지 않아도 됩니다.', html: html };
+    }
+  };
+
+  var current = null;
+  function render(){
+    if (timer){ clearInterval(timer); timer = null; }
+    current = SCREENS[S.screen]();
+    main.innerHTML = current.html;
+    document.body.classList.toggle('fireMode', !!current.fireMode);
+    if (S.screen === 'fire' && S.arrivedSec === null){
+      timer = setInterval(function(){
+        var c = document.getElementById('clock');
+        if (c) c.textContent = Math.round((Date.now()-S.fireStart)/1000)+'초';
+      }, 500);
+    }
+    window.scrollTo(0,0);
+    var h = main.querySelector('h1'); if (h){ h.setAttribute('tabindex','-1'); }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-size')){ setSize(t.getAttribute('data-size')); return; }
+    if (t.id === 'say'){ if (current) speak(current.speak); return; }
+    var act = t.getAttribute('data-act');
+    if (!act) return;
+    if (act === 'pick'){ setSize(t.getAttribute('data-n')); store.set('ojs-picked','1'); S.screen='door'; }
+    else if (act === 'checkin'){ S.checkedInAt = now(); S.screen='duty'; }
+    else if (act === 'confirm'){ S.confirmedAt = now(); }
+    else if (act === 'fire'){ S.fireStart = Date.now(); S.arrivedSec = null; S.screen='fire'; }
+    else if (act === 'arrive'){ S.arrivedSec = Math.max(1, Math.round((Date.now()-S.fireStart)/1000)); }
+    else if (act === 'swap'){ S.swapSent = false; S.screen='swap'; }
+    else if (act === 'swapSend'){ S.swapSent = true; }
+    else if (act === 'back'){ S.screen='duty'; }
+    else if (act === 'home'){ S.confirmedAt=null; S.arrivedSec=null; S.swapSent=false; S.screen='door'; }
+    render();
+  });
+
+  if (canSpeak) sayBtn.hidden = false;
+  var saved = store.get('ojs-size');
+  setSize(saved === '2' || saved === '3' ? saved : '1');
+  if (store.get('ojs-picked') === '1') S.screen = 'door';
+  render();
+})();
+</script>
+</body>
+</html>
