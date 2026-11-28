@@ -92,7 +92,7 @@ footer a{color:var(--main);font-weight:700}
     set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
   };
   var LINES = [
-    { h:'알린다', d:'경보가 울리면 사무실(윤○○)에 알리고, 119 신고를 확인합니다.' },
+    { h:'알린다', d:'경보가 울리면 사무실(윤○경)에 알리고, 119 신고를 확인합니다.' },
     { h:'막는다 · 간다', d:'불난 쪽 문을 닫고 2층 서편 복도로 갑니다. 소화기는 복도 가운데에 있습니다.' },
     { h:'옮긴다', d:'201~204호 어르신을 방화문 너머 동편 구획으로 옮깁니다. 혼자 걸으시는 분 먼저, 그다음 부축·휠체어, 마지막으로 침상(대피용 매트는 복도 벽장).' }
   ];
@@ -146,7 +146,7 @@ footer a{color:var(--main);font-weight:700}
     },
     door: function(){
       return { speak:'야간 근무, 출근 전입니다. 출근을 누르면 오늘 내 임무가 나옵니다.',
-        html:'<div class="card"><div class="who"><span>김○○ 요양보호사</span><span class="chip">출근 전</span></div>'+
+        html:'<div class="card"><div class="who"><span>김○영 요양보호사</span><span class="chip">출근 전</span></div>'+
         '<h1>야간 근무 · 2층</h1><p class="sub">출근을 누르면 오늘 내 임무가 세 줄로 나옵니다.</p></div>'+
         '<div class="btns"><button class="btn main" data-act="checkin">출근</button></div>' };
     },
@@ -184,7 +184,7 @@ footer a{color:var(--main);font-weight:700}
           '<p class="sub">대신 맡을 분이 정해지면, 그분 휴대폰의 임무 카드가 바뀝니다.</p></div>'+
           '<div class="btns"><button class="btn main" data-act="swapSend">요청 보내기</button><button class="btn" data-act="back">돌아가기</button></div>';
       } else {
-        html = '<div class="note warn">관리자 송○○ 님에게 요청이 갔습니다 (시연)</div>'+
+        html = '<div class="note warn">관리자 송○철 님에게 요청이 갔습니다 (시연)</div>'+
           '<div class="card"><p>대신 맡을 분이 정해지면 알림이 옵니다. 그분이 출근하면 <b>2층 201~204호 피난유도</b>가 임무 카드에 표시됩니다.</p></div>'+
           '<div class="btns"><button class="btn main" data-act="home">처음 화면으로</button></div>';
       }

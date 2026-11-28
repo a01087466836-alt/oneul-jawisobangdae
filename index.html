@@ -226,6 +226,7 @@ footer{max-width:1320px;margin:0 auto;padding-block:0 30px;font-size:12px;color:
     <h1>오늘의 자위소방대</h1>
     <span class="sub">교대근무 연동형 피난약자시설 초기대응 서비스 · 클릭형 프로토타입</span>
     <span class="demo-tag">가상 시설·가상 인물·가상 숫자</span>
+    <a class="demo-tag" style="color:var(--system);background:var(--system-soft);border-color:var(--system);text-decoration:none" href="staff.html">📱 직원용 휴대폰 체험 ›</a>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
 </div></div>
@@ -269,29 +270,29 @@ const MOB = {
   bed:    { label: '침상째 이동',   short: '침상',   help: true, pair: true },
 };
 const RES = [
-  { room:'101', floor:1, name:'황○○', mob:'walk' }, { room:'101', floor:1, name:'곽○○', mob:'walk' },
-  { room:'102', floor:1, name:'노○○', mob:'wheel', aid:'휠체어(침대 옆)' }, { room:'102', floor:1, name:'하○○', mob:'walk' },
-  { room:'103', floor:1, name:'선○○', mob:'walk' }, { room:'103', floor:1, name:'변○○', mob:'assist' },
-  { room:'104', floor:1, name:'명○○', mob:'walk' }, { room:'104', floor:1, name:'방○○', mob:'walk' },
-  { room:'105', floor:1, name:'성○○', mob:'walk' }, { room:'105', floor:1, name:'탁○○', mob:'walk' },
-  { room:'106', floor:1, name:'진○○', mob:'walk' },
-  { room:'201', floor:2, name:'이○○', mob:'bed', aid:'대피용 매트(복도 벽장)' }, { room:'201', floor:2, name:'안○○', mob:'walk' },
-  { room:'202', floor:2, name:'박○○', mob:'wheel', aid:'휠체어(침대 옆)' }, { room:'202', floor:2, name:'유○○', mob:'walk' },
-  { room:'203', floor:2, name:'최○○', mob:'assist' }, { room:'203', floor:2, name:'전○○', mob:'walk' },
-  { room:'204', floor:2, name:'정○○', mob:'walk' }, { room:'204', floor:2, name:'고○○', mob:'assist' },
+  { room:'101', floor:1, name:'황○자', mob:'walk' }, { room:'101', floor:1, name:'곽○순', mob:'walk' },
+  { room:'102', floor:1, name:'노○자', mob:'wheel', aid:'휠체어(침대 옆)' }, { room:'102', floor:1, name:'하○순', mob:'walk' },
+  { room:'103', floor:1, name:'선○희', mob:'walk' }, { room:'103', floor:1, name:'변○례', mob:'assist' },
+  { room:'104', floor:1, name:'명○순', mob:'walk' }, { room:'104', floor:1, name:'방○자', mob:'walk' },
+  { room:'105', floor:1, name:'성○자', mob:'walk' }, { room:'105', floor:1, name:'탁○수', mob:'walk' },
+  { room:'106', floor:1, name:'진○례', mob:'walk' },
+  { room:'201', floor:2, name:'이○성', mob:'bed', aid:'대피용 매트(복도 벽장)' }, { room:'201', floor:2, name:'안○덕', mob:'walk' },
+  { room:'202', floor:2, name:'박○자', mob:'wheel', aid:'휠체어(침대 옆)' }, { room:'202', floor:2, name:'유○순', mob:'walk' },
+  { room:'203', floor:2, name:'최○숙', mob:'assist' }, { room:'203', floor:2, name:'전○례', mob:'walk' },
+  { room:'204', floor:2, name:'정○순', mob:'walk' }, { room:'204', floor:2, name:'고○식', mob:'assist' },
 ];
 const STAFF = {
-  song:{ name:'송○○', job:'시설장 · 소방안전관리자', day:true },
-  oh:  { name:'오○○', job:'간호조무사', day:true },
-  kim: { name:'김○○', job:'요양보호사', cap:'pair', dist:25 },
-  han: { name:'한○○', job:'요양보호사', cap:'solo', dist:15 },
-  yoon:{ name:'윤○○', job:'요양보호사', cap:'pair', dist:20 },
-  jang:{ name:'장○○', job:'요양보호사', cap:'solo', dist:30 },
-  nam: { name:'남○○', job:'요양보호사', cap:'hard', dist:12 },
-  lim: { name:'임○○', job:'요양보호사', cap:'solo', dist:8 },
-  moon:{ name:'문○○', job:'요양보호사', cap:'pair', dist:18 },
-  bae: { name:'배○○', job:'요양보호사', cap:'solo', dist:22 },
-  hong:{ name:'홍○○', job:'요양보호사', cap:'solo', dist:10 },
+  song:{ name:'송○철', job:'시설장 · 소방안전관리자', day:true },
+  oh:  { name:'오○아', job:'간호조무사', day:true },
+  kim: { name:'김○영', job:'요양보호사', cap:'pair', dist:25 },
+  han: { name:'한○수', job:'요양보호사', cap:'solo', dist:15 },
+  yoon:{ name:'윤○경', job:'요양보호사', cap:'pair', dist:20 },
+  jang:{ name:'장○숙', job:'요양보호사', cap:'solo', dist:30 },
+  nam: { name:'남○희', job:'요양보호사', cap:'hard', dist:12 },
+  lim: { name:'임○호', job:'요양보호사', cap:'solo', dist:8 },
+  moon:{ name:'문○희', job:'요양보호사', cap:'pair', dist:18 },
+  bae: { name:'배○민', job:'요양보호사', cap:'solo', dist:22 },
+  hong:{ name:'홍○아', job:'요양보호사', cap:'solo', dist:10 },
 };
 const CAP = { solo:'혼자 옮길 수 있음', pair:'둘이면 옮길 수 있음', hard:'옮기기 어려움' };
 const CAPRANK = { solo:0, pair:1, hard:2 };
@@ -389,8 +390,12 @@ const S = {
   drill: { running:false, done:false, resp:[] },
   parseFixed: false,
   q: 1,
+  share: { roster:true, drill:true },
 };
-const KIM_NIGHT = 5;  /* 11월 5일(목) 한○○ 출근 불가(가상) */
+const NAME_FULL = {"김○영": "김수영", "한○수": "한지수", "윤○경": "윤미경", "송○철": "송현철", "오○아": "오정아", "장○숙": "장은숙", "남○희": "남영희", "임○호": "임태호", "문○희": "문선희", "배○민": "배정민", "홍○아": "홍민아", "황○자": "황순자", "곽○순": "곽말순", "노○자": "노영자", "하○순": "하정순", "선○희": "선옥희", "변○례": "변금례", "명○순": "명복순", "방○자": "방춘자", "성○자": "성길자", "탁○수": "탁영수", "진○례": "진말례", "이○성": "이현성", "안○덕": "안순덕", "박○자": "박정자", "유○순": "유옥순", "최○숙": "최병숙", "전○례": "전봉례", "정○순": "정달순", "고○식": "고만식"};
+/* 화재 장면(2장)에서는 근무자·어르신 이름 전체가 보임 — 평소에는 가운데 한 글자만 가림 */
+const unmask = h => Object.entries(NAME_FULL).reduce((t,[m,f]) => t.split(m).join(f), h);
+const KIM_NIGHT = 5;  /* 11월 5일(목) 한○수 출근 불가(가상) */
 
 /* ===================== 공용 조각 ===================== */
 function phone(label, time, inner, opts = {}){
@@ -433,22 +438,22 @@ function floorMap(opts = {}){
 
 /* ===================== 장면 ===================== */
 const SCEN = {
-  W:{ n:1, name:'근무자 출근', sub:'김○○ 요양보호사 · 11월 5일(목) 야간' },
+  W:{ n:1, name:'근무자 출근', sub:'김○영 요양보호사 · 11월 5일(목) 야간' },
   F:{ n:2, name:'불이 났을 때', sub:'11월 6일(금) 새벽 04:24' },
-  M:{ n:3, name:'관리자', sub:'송○○ 소방안전관리자 · 11월' },
+  M:{ n:3, name:'관리자', sub:'송○철 소방안전관리자 · 11월' },
   S:{ n:4, name:'관할 소방', sub:'화재안전조사 · 기록 열람' },
 };
 
 function kimLines(){
   return `<div class="lines">
-      <div class="line"><span class="k">1</span><div><div class="h">알린다</div><div class="d">경보가 울리면 사무실(윤○○) 알림·119 신고 확인</div></div></div>
+      <div class="line"><span class="k">1</span><div><div class="h">알린다</div><div class="d">경보가 울리면 사무실(윤○경) 알림·119 신고 확인</div></div></div>
       <div class="line"><span class="k">2</span><div><div class="h">막는다 · 간다</div><div class="d">불난 쪽 문 닫기 → 2층 서편 복도, 소화기는 복도 가운데</div></div></div>
       <div class="line"><span class="k">3</span><div><div class="h">옮긴다</div><div class="d">201~204호 → 방화문 너머 동편 구획(수평피난). 혼자 걸으시는 분 먼저 안내 → 부축·휠체어 → 침상(대피용 매트, 복도 벽장)</div></div></div>
     </div>`;
 }
 function pairWarn(){
   const f2 = planNight(KIM_NIGHT, ['han']).floors.find(f => f.floor === 2);
-  return f2.pairOk ? '' : `<div class="firebox"><b style="color:var(--fire)">오늘 밤 짝 없음</b> — 침상째 이동 어르신 1명. 비상 호출이 켜져 있습니다(임○○ · 8분 거리, 송○○ 시설장).</div>`;
+  return f2.pairOk ? '' : `<div class="firebox"><b style="color:var(--fire)">오늘 밤 짝 없음</b> — 침상째 이동 어르신 1명. 비상 호출이 켜져 있습니다(임○호 · 8분 거리, 송○철 시설장).</div>`;
 }
 function kimCardInner(mode, foot = ''){
   const plan = planNight(KIM_NIGHT, ['han']);
@@ -458,36 +463,36 @@ function kimCardInner(mode, foot = ''){
       <button class="btn ${done ? 'sys' : 'primary'}" data-act="confirm">${done ? '임무 확인함 · 19:52 (기록됨)' : '임무 확인했습니다'}</button>` : '';
   return `
     <div class="appbar"><span class="ttl">야간 근무 · <b>${S.checkedIn || mode !== 'card' ? '출근 완료 19:52' : '출근 전'}</b></span><span class="chip sys">임무 ${kim.tasks.length}</span></div>
-    <div><div class="bigname">김○○ <span style="font-size:15px;font-weight:700;color:var(--muted)">요양보호사</span></div></div>
-    <div class="band"><b>임무 추가 · 빈자리 대신</b>한○○ 님 출근 불가로 오늘 2층 피난유도(201~204호)가 넘어왔습니다.</div>
+    <div><div class="bigname">김○영 <span style="font-size:15px;font-weight:700;color:var(--muted)">요양보호사</span></div></div>
+    <div class="band"><b>임무 추가 · 빈자리 대신</b>한○수 님 출근 불가로 오늘 2층 피난유도(201~204호)가 넘어왔습니다.</div>
     <div class="role">피난유도 · 2층 <span style="font-size:14px;color:var(--muted);font-weight:700">+ 초기소화</span></div>
     ${kimLines()}
     ${pairWarn()}
     <div class="appfoot">${foot || defaultFoot}</div>`;
 }
-const KIM_SPEECH = '오늘 내 임무. 피난유도, 2층, 그리고 초기소화. 한○○ 님 출근 불가로 201호부터 204호 피난유도가 넘어왔습니다. 하나, 경보가 울리면 사무실 알림과 119 신고를 확인합니다. 둘, 불난 쪽 문을 닫고 2층 서편 복도로 갑니다. 셋, 201호부터 204호 어르신을 방화문 너머 동편 구획으로 옮깁니다. 혼자 걸으시는 분 먼저, 침상째 이동하실 분은 복도 벽장의 대피용 매트를 씁니다.';
+const KIM_SPEECH = '오늘 내 임무. 피난유도, 2층, 그리고 초기소화. 한○수 님 출근 불가로 201호부터 204호 피난유도가 넘어왔습니다. 하나, 경보가 울리면 사무실 알림과 119 신고를 확인합니다. 둘, 불난 쪽 문을 닫고 2층 서편 복도로 갑니다. 셋, 201호부터 204호 어르신을 방화문 너머 동편 구획으로 옮깁니다. 혼자 걸으시는 분 먼저, 침상째 이동하실 분은 복도 벽장의 대피용 매트를 씁니다.';
 
 const STEPS = [
   /* ---------- 1. 근무자 ---------- */
-  { id:'w1', sc:'W', time:'11월 5일(목) 15:10', title:'빈자리가 생기면, 맡을 사람에게 먼저 묻습니다', who:'근무자 김○○의 휴대폰',
-    what:`<p>오늘 밤 같은 조인 한○○ 님이 <b>출근 불가</b>를 눌렀습니다(가상 사유: 병가 — 앱에는 사유를 적지 않고 동료 화면에도 보이지 않음).</p><p>규칙엔진이 같은 층 → 지금 임무 수 → 체력 신고 순으로 김○○ 님을 골라 알림을 보냈습니다. 받는 사람은 이유를 보고 수락합니다. 아무도 수락하지 않으면 관리자에게 바로 경고가 갑니다.</p>`,
+  { id:'w1', sc:'W', time:'11월 5일(목) 15:10', title:'빈자리가 생기면, 맡을 사람에게 먼저 묻습니다', who:'근무자 김○영의 휴대폰',
+    what:`<p>오늘 밤 같은 조인 한○수 님이 <b>출근 불가</b>를 눌렀습니다(가상 사유: 병가 — 앱에는 사유를 적지 않고 동료 화면에도 보이지 않음).</p><p>규칙엔진이 같은 층 → 지금 임무 수 → 체력 신고 순으로 김○영 님을 골라 알림을 보냈습니다. 받는 사람은 이유를 보고 수락합니다. 아무도 수락하지 않으면 관리자에게 바로 경고가 갑니다.</p>`,
     basis:['TypeⅢ 자위소방대 표준운영 매뉴얼: 공백이 생기면 편성표를 바로 고칠 것','시행규칙 제11조③ 근무위치·근무인원을 고려한 초기대응체계 편성'],
     setup(){ S.accepted = false; },
     render(){
       const plan = planNight(KIM_NIGHT, ['han']); const mv = plan.moves[0];
-      return phone('근무자 · 김○○', '15:10', `
+      return phone('근무자 · 김○영', '15:10', `
         <div class="appbar"><span class="ttl">알림</span><span class="chip sys">시스템 추천</span></div>
         <div class="bigname" style="font-size:21px">오늘 밤 임무를<br>맡아 주실 수 있나요?</div>
         <div class="card"><div class="small">오늘 11월 5일(목) 야간 20:00~08:00</div>
           <div style="font-weight:900;font-size:17px;margin-top:2px">2층 피난유도 · 201~204호</div>
-          <div class="small" style="margin-top:4px">한○○ 님 출근 불가 · 15:08</div></div>
+          <div class="small" style="margin-top:4px">한○수 님 출근 불가 · 15:08</div></div>
         <div class="sysbox"><b>왜 저에게 왔나요?</b><br>${mv.why.map(esc).join(' · ')}</div>
         <div class="appfoot">
           ${S.accepted ? `<div class="sysbox"><b>수락했습니다 · 15:12</b><br>출근하면 임무 카드에 이 임무가 노란 띠로 표시됩니다.</div><button class="btn primary" data-go="w2">다음: 출근 ›</button>`
           : `<button class="btn primary" data-act="accept">맡겠습니다</button><button class="btn ghost" data-act="decline">어렵습니다(다음 사람에게)</button>`}
         </div>`);
     } },
-  { id:'w2', sc:'W', time:'11월 5일(목) 19:50', title:'근무표를 보러 연 앱에서, 출근을 누릅니다', who:'근무자 김○○의 휴대폰',
+  { id:'w2', sc:'W', time:'11월 5일(목) 19:50', title:'근무표를 보러 연 앱에서, 출근을 누릅니다', who:'근무자 김○영의 휴대폰',
     what:`<p>근무자가 앱을 자주 여는 이유는 <b>내 근무표</b>입니다. 이번 달 근무와 오늘 같이 일하는 사람이 보입니다.</p><p>출근을 누르는 순간 오늘 임무 카드가 뜹니다. 임무가 바뀐 날(오늘처럼)은 카드를 읽고 ‘임무 확인했습니다’를 누릅니다.</p>`,
     basis:['자위소방대 표준운영 매뉴얼(TypeⅠ) 자체평가 예시: 초기대응체계 일일 상시 교육 "출근 직후 10분"','설치 없이 문자 링크로 열림 · 큰 글씨 · 버튼 3개 이내'],
     setup(){ S.accepted = true; S.checkedIn = false; S.confirmed = false; },
@@ -495,40 +500,40 @@ const STEPS = [
       const days = []; for (let d = 1; d <= 30; d++) days.push(d);
       const crewA = d => crewOf(d) === 'A';
       const lead = (new Date(2026, 10, 1)).getDay();
-      return phone('근무자 · 김○○', '19:50', `
+      return phone('근무자 · 김○영', '19:50', `
         <div class="appbar"><span class="ttl">내 근무표 · <b>2026년 11월</b></span><span class="chip">야간 ${days.filter(d => crewA(d) && !(S.plannedLeave[d] && S.plannedLeave[d].id === 'kim')).length}회 · 연차 ${days.filter(d => S.plannedLeave[d] && S.plannedLeave[d].id === 'kim').length}</span></div>
         <div class="cal">${DOW.map(d => `<div class="h">${d}</div>`).join('')}${'<div></div>'.repeat(lead)}${days.map(d => `<div class="d ${crewA(d) ? 'n' : 'off'} ${d === KIM_NIGHT ? 'today' : ''}">${d}<br>${crewA(d) ? (d === 26 ? '연차' : '야') : '·'}</div>`).join('')}</div>
         <div class="card"><div class="small">오늘 · 11월 5일(목)</div><div style="font-weight:900;font-size:18px">야간 20:00 ~ 08:00 · 2층</div>
-          <div class="small" style="margin-top:4px">같이 일하는 사람: 윤○○(1층)</div>
-          <div class="small">한○○ 님 출근 불가 · 대체 근무 요청 중</div></div>
+          <div class="small" style="margin-top:4px">같이 일하는 사람: 윤○경(1층)</div>
+          <div class="small">한○수 님 출근 불가 · 대체 근무 요청 중</div></div>
         <div class="appfoot">
           <button class="btn primary" data-act="checkin">출근</button>
           <div class="row"><button class="btn ghost sm" data-act="noop">출근 불가</button><button class="btn ghost sm" data-act="noop">근무 바꾸기 신청</button></div>
         </div>`);
     } },
-  { id:'w3', sc:'W', time:'11월 5일(목) 19:52', title:'출근하면, 오늘 내 임무가 세 줄로 뜹니다', who:'근무자 김○○의 휴대폰',
+  { id:'w3', sc:'W', time:'11월 5일(목) 19:52', title:'출근하면, 오늘 내 임무가 세 줄로 뜹니다', who:'근무자 김○영의 휴대폰',
     what:`<p>임무는 체력이 아니라 <b>순서</b>로 씁니다. 알린다 → 막는다·간다 → 옮긴다.</p><p>목적지는 계단이 아니라 같은 층 방화문 너머(수평피난)이고, 쓸 기구와 위치를 함께 적습니다. 평소와 달라진 점만 노란 띠로 보여 줍니다.</p><p>오늘 밤 2층은 근무자가 한 명이라 짝이 없습니다. 카드가 이 사실과 비상 호출 대상을 함께 보여 줍니다.</p>`,
     basis:['서식 2.4 개별임무카드(공통임무·개별임무)','서식 2.5.2 시간대별 기대행동(+1분·+5분·+10분)','일본 소방청 수평피난 훈련 매뉴얼(2018) · 스코틀랜드 요양원 화재안전 지침(2022)'],
     setup(){ S.accepted = true; S.checkedIn = true; },
-    render(){ return phone('근무자 · 김○○', '19:52', kimCardInner('card')); } },
-  { id:'w4', sc:'W', time:'11월 5일(목) 19:53', title:'방 번호를 누르면, 옮길 분과 거동 상태가 보입니다', who:'근무자 김○○의 휴대폰',
+    render(){ return phone('근무자 · 김○영', '19:52', kimCardInner('card')); } },
+  { id:'w4', sc:'W', time:'11월 5일(목) 19:53', title:'방 번호를 누르면, 옮길 분과 거동 상태가 보입니다', who:'근무자 김○영의 휴대폰',
     what:`<p>임무 카드의 <b>201~204호</b>를 누르면 어르신과 거동 상태(혼자 걸음·부축·휠체어·침상째)가 보입니다.</p><p>병명 같은 건강정보는 입소 때 별도 동의를 받은 경우에만, 화재 같은 위급할 때 열리게 설계합니다.</p>`,
     basis:['서식 3.5 피난약자 현황 및 피난계획(구역·장소·유형·피난보조 보조자)','개인정보 보호법 제23조(민감정보) — 별도 동의'],
     setup(){ S.checkedIn = true; },
     render(){
       const mine = RES.filter(r => ['201','202','203','204'].includes(r.room));
-      return phone('근무자 · 김○○', '19:53', `
+      return phone('근무자 · 김○영', '19:53', `
         <div class="appbar"><span class="ttl">‹ 201~204호 어르신</span><span class="chip">${mine.length}명</span></div>
         <div class="list">${mine.map(r => `<div class="it"><span class="room">${r.room}호</span><div><div style="font-weight:700">${r.name}</div>${r.aid ? `<div class="small">${esc(r.aid)}</div>` : ''}</div>${mobTag(r)}</div>`).join('')}</div>
         <div class="small">혼자 못 걸으시는 분 ${mine.filter(r => MOB[r.mob].help).length}명 · 침상째 이동 ${mine.filter(r => r.mob === 'bed').length}명</div>
         <div class="appfoot"><button class="btn ghost" data-go="w5">층 지도 · 내 체력 신고 ›</button></div>`);
     } },
-  { id:'w5', sc:'W', time:'11월 5일(목) 19:54', title:'층 지도와 체력 신고 — 나이로 가르지 않습니다', who:'근무자 김○○의 휴대폰',
+  { id:'w5', sc:'W', time:'11월 5일(목) 19:54', title:'층 지도와 체력 신고 — 나이로 가르지 않습니다', who:'근무자 김○영의 휴대폰',
     what:`<p>층 지도에 피난 목적지(동편 구획), 방화문, 소화기, 대피용 매트 위치가 보입니다. 목적지는 앱이 정하지 않고 시설 피난계획(서식 3.5 구역별 세부 피난경로)에서 가져옵니다.</p><p>옮기는 일을 <b>혼자 / 둘이면 / 어려움</b> 중 본인이 고릅니다. 규칙엔진은 이 신고와 위치·임무 수로 배정하고, 나이로 가르지 않습니다(이 시연에서는 고른 값이 화면에만 반영되고, 추천 계산에는 미리 넣은 값을 씁니다).</p>`,
     basis:['서식 3.7 피난기구·유도장비 보관장소','Lim·Lee·Hwang(2023): 담당 지정으로 피난시간이 일부 줄었으나 시나리오 간 총 피난시간 차이는 뚜렷하지 않음(기구·짝·목적지를 함께 정하는 것은 본 서비스 설계)'],
     setup(){},
     render(){
-      return phone('근무자 · 김○○', '19:54', `
+      return phone('근무자 · 김○영', '19:54', `
         <div class="appbar"><span class="ttl">‹ 2층 지도</span><span class="chip sys">목적지: 동편 구획</span></div>
         ${floorMap()}
         <div class="small">점선 → 실선: 서편 복도에서 방화문 지나 동편 구획 · 소 = 소화기 · 벽장 = 대피용 매트</div>
@@ -538,14 +543,14 @@ const STEPS = [
     } },
 
   /* ---------- 2. 화재 ---------- */
-  { id:'f1', sc:'F', time:'11월 6일(금) 04:24', title:'수신기가 울리면, 가장 가까운 사람에게 \'확인 2분\'', who:'1층 근무자 윤○○의 휴대폰 · 2단계(수신기 연동) 예시',
+  { id:'f1', sc:'F', time:'11월 6일(금) 04:24', title:'수신기가 울리면, 가장 가까운 사람에게 \'확인 2분\'', who:'1층 근무자 윤○경의 휴대폰 · 2단계(수신기 연동) 예시',
     what:`<p>현장은 비화재보 때문에 \'울리면 끈다\'가 습관이 되기 쉽습니다. 그래서 연동은 <b>확인하게 만드는 설계</b>와 함께 갑니다.</p><p>수신기 \'화재\' 신호가 오면 그 감지기에 가장 가까운 근무자에게 확인 임무가 뜹니다. 2분 안에 실제 화재/오작동을 누르고, <b>응답이 없거나 실제 화재면 전원 임무 카드</b>가 켜집니다. 오작동은 시각·감지기 위치와 함께 기록됩니다.</p><p class="small">1단계(시범)에서는 연동 없이, 경종이 울리면 근무자가 \'화재\' 버튼을 누릅니다.</p>`,
     basis:['서식 2.13 초기대응절차: 비화재보 시 / 화재 시 · 서식 1.10.3 화재/비화재보 이력','진승현 외(2018) 표 1: 밀양 화재 "화재경보기 오작동으로 인식하여 피난 대응이 늦어짐"','소방시설법 시행령 별표 4: 노유자 생활시설 자동화재탐지설비·자동화재속보설비'],
     setup(){ S.realFire = false; },
     render(){
-      return phone('1층 근무자 · 윤○○', '04:24', `
+      return phone('1층 근무자 · 윤○경', '04:24', `
         <div class="appbar"><span class="ttl">수신기 신호</span><span class="chip fire">확인 임무</span></div>
-        <div class="firebox"><div style="font-weight:900;font-size:18px;color:var(--fire)">1층 사무실 감지기 '화재'</div><div class="small">04:24:10 · 가장 가까운 근무자: 윤○○(1층)</div></div>
+        <div class="firebox"><div style="font-weight:900;font-size:18px;color:var(--fire)">1층 사무실 감지기 '화재'</div><div class="small">04:24:10 · 가장 가까운 근무자: 윤○경(1층)</div></div>
         <div class="timer num" id="cdown">2:00</div>
         <div class="small" style="text-align:center">가서 보고 눌러 주세요. 2분 동안 응답이 없으면 전원 임무 카드가 켜집니다.</div>
         <div class="appfoot">
@@ -553,43 +558,43 @@ const STEPS = [
           <button class="btn ghost" data-act="falsealarm">오작동(기록만 남김)</button>
         </div>`, { fire:true });
     } },
-  { id:'f2', sc:'F', time:'11월 6일(금) 04:25', title:'실제 화재 — 119 신고 도우미와 전원 임무 카드', who:'윤○○과 김○○의 휴대폰',
-    what:`<p>윤○○ 님 화면에는 <b>119 신고 도우미</b>가 뜹니다. 주소·불난 곳·남은 인원이 문장으로 정리돼 있어 읽기만 하면 됩니다(포항 사례에서는 신고가 경비실을 거치며 늦어졌습니다).</p><p>같은 순간 모든 근무자 휴대폰에 <b>전원 임무 카드</b>가 켜집니다. 매일 출근 때 본 바로 그 임무입니다.</p>`,
+  { id:'f2', sc:'F', time:'11월 6일(금) 04:25', title:'실제 화재 — 119 신고 도우미와 전원 임무 카드', who:'윤○경과 김○영의 휴대폰',
+    what:`<p>윤○경 님 화면에는 <b>119 신고 도우미</b>가 뜹니다. 주소·불난 곳·남은 인원이 문장으로 정리돼 있어 읽기만 하면 됩니다(포항 사례에서는 신고가 경비실을 거치며 늦어졌습니다).</p><p>같은 순간 모든 근무자 휴대폰에 <b>전원 임무 카드</b>가 켜집니다. 매일 출근 때 본 바로 그 임무입니다.</p>`,
     basis:['서식 2.6 비상연락: 연락방법 "자체 App 활용" 칸','서식 2.5.2 비고: 119소방대에 연소범위·피난유도상황 정보 제공'],
     setup(){ S.realFire = true; },
     render(){
       const p = planNight(KIM_NIGHT, ['han']);
       const n = RES.length, staff = p.working.length;
-      return phone('1층 근무자 · 윤○○', '04:25', `
+      return phone('1층 근무자 · 윤○경', '04:25', `
         <div class="appbar"><span class="ttl">119 신고 도우미</span><span class="chip fire">화재</span></div>
         <div class="card" style="font-size:16px;line-height:1.7">
           "여기는 <b>${esc(FAC.addr)}</b>, ${esc(FAC.name)}입니다. <b>1층 사무실</b>에서 불이 났습니다. 입소 어르신 <b>${n}명</b>, 근무자 <b>${staff}명</b>입니다. <b>2층에 혼자 못 걸으시는 분이 ${RES.filter(r => r.floor === 2 && MOB[r.mob].help).length}명</b> 계십니다."</div>
         <div class="appfoot"><button class="btn fire" data-act="noop">119 전화 걸기(시연: 실제로 걸리지 않음)</button><div class="small">문장은 오늘 편성·입소자 현황으로 자동으로 만들어집니다.</div></div>`, { fire:true })
-      + phone('2층 근무자 · 김○○', '04:25', `
+      + phone('2층 근무자 · 김○영', '04:25', `
         <div class="firebox" style="text-align:center"><div style="font-size:13px;font-weight:700;color:var(--fire)">화재 · 1층 사무실 · 04:24</div><div style="font-size:22px;font-weight:900">지금 내 임무</div></div>
         <div class="role">피난유도 · 2층 <span style="font-size:14px;color:var(--muted);font-weight:700">+ 초기소화</span></div>
         ${kimLines()}
         ${pairWarn()}
         <div class="appfoot"><button class="btn primary" data-go="f3">임무 시작 ›</button></div>`, { fire:true });
     } },
-  { id:'f3', sc:'F', time:'11월 6일(금) 04:30', title:'임무대로 움직이고, 못 모신 분은 남깁니다', who:'2층 근무자 김○○의 휴대폰',
-    what:`<p>김○○ 님은 혼자 걸으시는 네 분과 부축이 필요한 고○○ 님을 방화문 너머 동편 구획으로 모셨습니다.</p><p>혼자서는 침상째·휠체어·부축이 필요한 세 분을 다 모시지 못했습니다. 화면 아래 <b>음성 버튼</b>으로 남은 분을 바로 알립니다. 구조가 먼저이고, 입력은 짧게 합니다.</p>`,
+  { id:'f3', sc:'F', time:'11월 6일(금) 04:30', title:'임무대로 움직이고, 못 모신 분은 남깁니다', who:'2층 근무자 김○영의 휴대폰',
+    what:`<p>김○영 님은 혼자 걸으시는 네 분과 부축이 필요한 고○식 님을 방화문 너머 동편 구획으로 모셨습니다.</p><p>혼자서는 침상째·휠체어·부축이 필요한 세 분을 다 모시지 못했습니다. 화면 아래 <b>음성 버튼</b>으로 남은 분을 바로 알립니다. 구조가 먼저이고, 입력은 짧게 합니다.</p>`,
     basis:['홍해리 외(2019): 야간 직원 1명당 피난시킬 입소자 7.7~19.7명','최두찬(소방안전플러스 VOL.18): 야간 대피가 주간보다 70% 가까이 늦어짐'],
     setup(){ S.realFire = true; },
     render(){
       const mine = RES.filter(r => ['201','202','203','204'].includes(r.room));
-      const left = ['이○○','박○○','최○○'];
-      return phone('2층 근무자 · 김○○', '04:30', `
+      const left = ['이○성','박○자','최○숙'];
+      return phone('2층 근무자 · 김○영', '04:30', `
         <div class="appbar"><span class="ttl">화재 · 1층 사무실</span><span class="chip fire">04:24 ~</span></div>
         <div class="lines">
-          <div class="line done"><span class="k">✓</span><div><div class="h">알린다</div><div class="d">119 신고됨 04:25 (윤○○)</div></div></div>
+          <div class="line done"><span class="k">✓</span><div><div class="h">알린다</div><div class="d">119 신고됨 04:25 (윤○경)</div></div></div>
           <div class="line done"><span class="k">✓</span><div><div class="h">막는다 · 간다</div><div class="d">서편 복도 방화문 닫힘 확인</div></div></div>
           <div class="line miss"><span class="k">3</span><div><div class="h">옮긴다 · 5/8</div><div class="d">동편 구획으로 이동 5명 · 남은 분 3명</div></div></div>
         </div>
         <div class="list">${mine.map(r => `<div class="it"><span class="room">${r.room}</span><div style="font-weight:700">${r.name}</div>${left.includes(r.name) ? '<span class="chip fire">남음</span>' : '<span class="chip ok">이동</span>'}</div>`).join('')}</div>
         <div class="appfoot"><button class="btn fire" data-go="f4">🎙 남은 분 말하기</button></div>`, { fire:true });
     } },
-  { id:'f4', sc:'F', time:'11월 6일(금) 04:31', title:'누르고 말하면, 호실·인원·상태로 정리됩니다', who:'2층 근무자 김○○의 휴대폰',
+  { id:'f4', sc:'F', time:'11월 6일(금) 04:31', title:'누르고 말하면, 호실·인원·상태로 정리됩니다', who:'2층 근무자 김○영의 휴대폰',
     what:`<p>실제 서비스는 음성 인식(STT)과 LLM이 말을 호실·인원·거동 상태로 정리하고, 이름은 시설 쪽 입소자 명단에서 붙입니다(외부 AI에 실명을 보내지 않도록 이름 대신 호실로 말하게 안내). 이 시연에서는 예시 문장을 고르거나 직접 입력하면 <b>규칙으로 정리</b>해 보여 줍니다.</p><p>정리된 결과를 본인이 확인하고 보내면, 관계인 화면과 관할 소방 화면에 동시에 올라갑니다. 실제 서비스에서는 시끄러울 때 호실 버튼으로도 입력합니다(이 시연에는 없음).</p>`,
     basis:['자위소방대 표준운영 매뉴얼(TypeⅠ): 재집결지에서 잔류자 현황 수집 → 소방기관 연락','일본 소방청 통지(1989): 소방대에 층별 자력피난 곤란자 수·피난 상황 전달'],
     setup(){ S.realFire = true; if (!S.entries.length) S.draft = null; },
@@ -597,7 +602,7 @@ const STEPS = [
       const samples = ['201호 한 분 침상째, 구조 필요','202호 휠체어 한 분 남았어요','203호 부축 필요한 분 한 명 남음'];
       const used = S.entries.map(e => e.src);
       const d = S.draft;
-      return phone('2층 근무자 · 김○○', '04:31', `
+      return phone('2층 근무자 · 김○영', '04:31', `
         <div class="appbar"><span class="ttl">음성으로 남은 분 알리기</span><span class="chip sys">STT · 정리</span></div>
         <div class="card" style="text-align:center">
           ${S.voiceBusy ? '<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="small">듣는 중…</div>'
@@ -623,7 +628,7 @@ const STEPS = [
     render(){ return desk('관할 소방 · 출동 중 열람(읽기 전용)', boardInner(true)); } },
 
   /* ---------- 3. 관리자 ---------- */
-  { id:'m1', sc:'M', time:'11월 1일(일) 10:00', title:'월초에 근무표를 한 번 올리면, AI가 읽고 사람이 확인합니다', who:'소방안전관리자 송○○ 화면',
+  { id:'m1', sc:'M', time:'11월 1일(일) 10:00', title:'월초에 근무표를 한 번 올리면, AI가 읽고 사람이 확인합니다', who:'소방안전관리자 송○철 화면',
     what:`<p>엑셀이나 손으로 쓴 근무표 사진을 올리면 멀티모달 LLM이 근무자 × 날짜 × 근무 형태 표로 읽습니다. 실명은 가명 ID로 바꿔 처리합니다(손으로 쓴 사진처럼 가리기 어려운 자료는 시설 쪽 환경에서 읽은 뒤 바꿈).</p><p>확신이 낮은 칸은 빨간 테두리로 표시되고, 관리자가 눌러 고친 뒤 확정합니다. <span class="small">(이 시연은 미리 준비한 판독 결과를 보여 줍니다)</span></p>`,
     basis:['외부 AI에는 실명 없이 가명 ID와 근무 정보만 · 실명·연락처는 시설 쪽 서버'],
     setup(){ S.parseFixed = false; },
@@ -648,7 +653,7 @@ const STEPS = [
           <button class="btn ${S.parseFixed ? 'sys' : ''} sm" data-go="m2" ${S.parseFixed ? '' : 'disabled'}>확정하고 임무 추천 받기 ›</button>
         </div>`);
     } },
-  { id:'m2', sc:'M', time:'11월 1일(일) 10:05', title:'한 달 편성 추천 — 부족한 밤을 미리 숫자로 봅니다', who:'소방안전관리자 송○○ 화면',
+  { id:'m2', sc:'M', time:'11월 1일(일) 10:05', title:'한 달 편성 추천 — 부족한 밤을 미리 숫자로 봅니다', who:'소방안전관리자 송○철 화면',
     what:`<p>규칙엔진이 날마다 결원을 반영해 야간조 임무를 다시 나누고 층별 <b>피난 부담(혼자 못 걸으시는 분 ÷ 그 층 근무자)</b>과 2인 1조 가능 여부를 계산합니다.</p><p>예정된 연차·교육으로 사람이 빠지는 밤은 빨갛게 표시됩니다. 날짜를 누르고 <b>근무 조정</b> 후보를 고르면 다시 계산합니다. 기준값은 시설·관할 소방과 정할 값이라 바꿔 볼 수 있게 했습니다.</p><p class="small">앱이 인력을 만들지는 못합니다. 부족한 밤을 미리 보여 주고, 인력 요청의 근거를 남깁니다.</p>`,
     basis:['스코틀랜드 지침(2022): 한 구역의 고의존 입소자 수는 야간 근무자가 대피시킬 수 있는 만큼','서식 2.13 초기대응체계: 근무형태(평일·휴일 × 주간·야간)'],
     setup(){},
@@ -682,8 +687,8 @@ const STEPS = [
           </div>
         </div>`);
     } },
-  { id:'m3', sc:'M', time:'11월 5일(목) 15:40', title:'당일 빈자리 — 넘긴 기록과 남은 위험을 함께 남깁니다', who:'소방안전관리자 송○○ 화면',
-    what:`<p>15:08 한○○ 님 출근 불가 → 15:10 김○○ 님 추천 → 15:12 수락. 대체 근무 요청은 아무도 올 수 없었습니다(가상).</p><p>그래서 오늘 밤 2층은 1명 근무입니다. 시스템은 피난 부담 초과와 짝 없음을 경고하고, <b>비상 호출 대상</b>(가까이 사는 비번 직원·시설장)을 지정합니다. 이 기록이 인력 보강을 요청하는 근거가 됩니다.</p>`,
+  { id:'m3', sc:'M', time:'11월 5일(목) 15:40', title:'당일 빈자리 — 넘긴 기록과 남은 위험을 함께 남깁니다', who:'소방안전관리자 송○철 화면',
+    what:`<p>15:08 한○수 님 출근 불가 → 15:10 김○영 님 추천 → 15:12 수락. 대체 근무 요청은 아무도 올 수 없었습니다(가상).</p><p>그래서 오늘 밤 2층은 1명 근무입니다. 시스템은 피난 부담 초과와 짝 없음을 경고하고, <b>비상 호출 대상</b>(가까이 사는 비번 직원·시설장)을 지정합니다. 이 기록이 인력 보강을 요청하는 근거가 됩니다.</p>`,
     basis:['TypeⅢ 표준운영 매뉴얼: 공백 시 즉시 편성표 변경','시행규칙 제11조④ 대상물이 이용되는 동안 초기대응체계 상시 운영'],
     setup(){},
     render(){
@@ -696,22 +701,22 @@ const STEPS = [
             <div class="tblwrap"><table class="t"><thead><tr><th>근무자</th><th>위치</th><th>임무</th><th>피난유도 담당</th><th>변경</th></tr></thead><tbody>${rows}<tr><td style="color:var(--muted)">${STAFF.han.name}</td><td colspan="4" style="color:var(--muted)">15:08 출근 불가</td></tr></tbody></table></div>
             <h4 style="margin-top:6px">기록</h4>
             <div class="log">
-              <div class="e"><span class="tm num">15:08</span><span>한○○ 출근 불가</span></div>
-              <div class="e"><span class="tm num">15:10</span><span>규칙엔진 추천: 김○○ — ${mv.why.join(' · ')}</span></div>
-              <div class="e"><span class="tm num">15:12</span><span>김○○ 수락 · 임무 카드 갱신</span></div>
-              <div class="e"><span class="tm num">15:13</span><span>대체 근무 요청 3명(임○○·장○○·홍○○)</span></div>
+              <div class="e"><span class="tm num">15:08</span><span>한○수 출근 불가</span></div>
+              <div class="e"><span class="tm num">15:10</span><span>규칙엔진 추천: 김○영 — ${mv.why.join(' · ')}</span></div>
+              <div class="e"><span class="tm num">15:12</span><span>김○영 수락 · 임무 카드 갱신</span></div>
+              <div class="e"><span class="tm num">15:13</span><span>대체 근무 요청 3명(임○호·장○숙·홍○아)</span></div>
               <div class="e"><span class="tm num">15:40</span><span>3명 모두 '오늘은 어려움' 응답(가상)</span></div>
             </div></div>
           <div class="panel"><h4>오늘 밤 경고</h4>
             ${w.map(x => `<div class="${x.lvl === 'fire' ? 'firebox' : 'band'}" style="font-size:13px">${esc(x.text)}</div>`).join('')}
             <h4>비상 호출 대상(지정 예시)</h4>
-            <div class="list"><div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span><b>임○○</b> · 비번 · ${STAFF.lim.dist}분 거리</span><span class="chip sys">1순위</span></div><div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span><b>송○○</b> · 시설장</span><span class="chip">2순위</span></div></div>
+            <div class="list"><div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span><b>임○호</b> · 비번 · ${STAFF.lim.dist}분 거리</span><span class="chip sys">1순위</span></div><div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span><b>송○철</b> · 시설장</span><span class="chip">2순위</span></div></div>
             <div class="small">화재 시 전원 임무 카드와 함께 자동 호출 · 응답 여부 기록</div>
             <button class="btn sm" data-act="noop" style="width:100%">인력 보강 요청서로 내보내기(경고 기록 첨부)</button>
           </div>
         </div>`);
     } },
-  { id:'m4', sc:'M', time:'11월 5일(목) 15:45', title:'새 서식 없음 — 소방계획서 서식 칸을 그대로 채웁니다', who:'소방안전관리자 송○○ 화면',
+  { id:'m4', sc:'M', time:'11월 5일(목) 15:45', title:'새 서식 없음 — 소방계획서 서식 칸을 그대로 채웁니다', who:'소방안전관리자 송○철 화면',
     what:`<p>확정한 편성은 한국소방안전원 「[의료,보호용도] 소방계획서 서식」의 칸에 그대로 들어갑니다. 서식의 네 칸(평일·휴일 × 주간·야간)은 기본 편성으로 채우고, <b>날마다 바뀐 편성은 날짜와 함께 기록</b>으로 남깁니다.</p><p>피난보조자 비상연락망(서식 3.8)의 '최근 업데이트 날짜'는 근무가 바뀔 때마다 오늘 날짜가 됩니다.</p>`,
     basis:['서식 2.2.3 Type-Ⅲ 편성표 · 2.13 초기대응체계 · 3.8 피난보조자 비상연락망','시행규칙 제11조⑦ 별지 제13호서식 기록부, 2년 보관'],
     setup(){},
@@ -719,11 +724,11 @@ const STEPS = [
       const tabs = [['223','2.2.3 편성표'],['213','2.13 초기대응체계'],['38','3.8 피난보조자 연락망']];
       let body = '';
       const crewRow = k => { const c = CREWS[k]; return `${k}조: ${STAFF[c.f1].name}(1층 통보연락·초기소화·피난유도), ${STAFF[c.f2a].name}(2층 피난유도 201~204), ${STAFF[c.f2b].name}(2층 초기소화)`; };
-      const changeBox = `<div class="band" style="margin-top:8px;font-size:13px"><b>일자별 변경 기록(서식에 붙이는 기록)</b>11.5(목) 야간 A조 — 한○○ 출근 불가 → 2층 피난유도 201~204: 김○○(15:12 수락) · 2층 1명 근무 · 비상 호출 임○○</div>`;
+      const changeBox = `<div class="band" style="margin-top:8px;font-size:13px"><b>일자별 변경 기록(서식에 붙이는 기록)</b>11.5(목) 야간 A조 — 한○수 출근 불가 → 2층 피난유도 201~204: 김○영(15:12 수락) · 2층 1명 근무 · 비상 호출 임○호</div>`;
       if (S.form === '223') body = `<div class="paper"><div class="fttl">2.2.3 Type-Ⅲ 자위소방대 및 초기대응체계 편성표</div>
         <div class="tblwrap"><table class="t"><thead><tr><th>자위소방대</th><th>소속</th><th>성명</th><th>개별임무</th><th>비상연락(사무실·개인)</th></tr></thead><tbody>
-        <tr><td>대장</td><td>시설장</td><td>송○○</td><td>총괄 · 소방대 인계</td><td>032-***-**** · 010-****-****</td></tr>
-        <tr><td>지휘통제팀 부대장(Ⅰ)</td><td>간호</td><td>오○○</td><td>피난 지휘 보조</td><td>032-***-**** · 010-****-****</td></tr>
+        <tr><td>대장</td><td>시설장</td><td>송○철</td><td>총괄 · 소방대 인계</td><td>032-***-**** · 010-****-****</td></tr>
+        <tr><td>지휘통제팀 부대장(Ⅰ)</td><td>간호</td><td>오○아</td><td>피난 지휘 보조</td><td>032-***-**** · 010-****-****</td></tr>
         <tr class="sys"><td>현장대응팀</td><td>요양</td><td>요양보호사 9명</td><td>통보연락 · 초기소화 · 피난유도(근무조별, 아래 초기대응체계)</td><td>앱 연락망</td></tr>
         </tbody></table></div>
         <div class="tblwrap" style="margin-top:8px"><table class="t"><thead><tr><th>초기대응체계</th><th>소속·성명·개별임무</th></tr></thead><tbody>
@@ -744,17 +749,17 @@ const STEPS = [
         <div class="cols" style="margin-top:8px"><div class="panel"><h4>초기대응절차 · 비화재보 시</h4><div class="small">가장 가까운 근무자가 확인(2분) → 오작동 기록(시각·감지기 위치) → 복구</div></div><div class="panel"><h4>초기대응절차 · 화재 시</h4><div class="small">전원 임무 카드 → 119 신고 도우미 → 문 닫기·초기소화 → 수평피난 → 남은 분 입력·소방 공유</div></div></div>${changeBox}</div>`;
       if (S.form === '38') body = `<div class="paper"><div class="fttl">피난보조자 비상연락망</div>
         <div class="tblwrap"><table class="t"><thead><tr><th>구분</th><th>소속</th><th>근무위치</th><th>보조자</th><th>전화번호</th></tr></thead><tbody>
-        <tr><td>침상째 이동</td><td>요양</td><td>2층 201호</td><td>김○○(+ 비상 호출 임○○)</td><td>010-****-****</td></tr>
-        <tr><td>휠체어</td><td>요양</td><td>2층 202호</td><td>김○○</td><td>010-****-****</td></tr>
-        <tr><td>부축</td><td>요양</td><td>2층 203·204호</td><td>김○○</td><td>010-****-****</td></tr>
-        <tr><td>휠체어·부축</td><td>요양</td><td>1층 102·103호</td><td>윤○○</td><td>010-****-****</td></tr>
+        <tr><td>침상째 이동</td><td>요양</td><td>2층 201호</td><td>김○영(+ 비상 호출 임○호)</td><td>010-****-****</td></tr>
+        <tr><td>휠체어</td><td>요양</td><td>2층 202호</td><td>김○영</td><td>010-****-****</td></tr>
+        <tr><td>부축</td><td>요양</td><td>2층 203·204호</td><td>김○영</td><td>010-****-****</td></tr>
+        <tr><td>휠체어·부축</td><td>요양</td><td>1층 102·103호</td><td>윤○경</td><td>010-****-****</td></tr>
         </tbody></table></div><div class="note" style="margin-top:6px">※ 비고. 최근 업데이트 날짜 : <b>2026년 11월 5일 15:12</b> (근무 변경 때 자동 갱신)</div></div>`;
       return desk('관리자 · 서식 출력', `
         <div class="dhead"><h3>소방계획서 서식으로 출력</h3><span class="meta">소방청·한국소방안전원 [의료,보호용도] 소방계획서 서식</span></div>
         <div class="formhead">${tabs.map(([k, v]) => `<button data-form="${k}" aria-pressed="${S.form === k}">${v}</button>`).join('')}</div>
         ${body}`);
     } },
-  { id:'m5', sc:'M', time:'11월 20일(금) 23:10', title:'임무 확인 훈련을 켜면, 응답 시간이 기록부로 남습니다', who:'소방안전관리자 송○○ 화면',
+  { id:'m5', sc:'M', time:'11월 20일(금) 23:10', title:'임무 확인 훈련을 켜면, 응답 시간이 기록부로 남습니다', who:'소방안전관리자 송○철 화면',
     what:`<p>관리자의 주기 교육이나 관할 소방서의 불시 소방훈련(법 제37조④) 때 훈련을 켜면, 근무자 휴대폰에 '훈련' 표시와 함께 임무 카드가 뜨고 임무 확인까지 걸린 시간이 기록됩니다.</p><p>결과는 시행규칙 별지 제13호서식 기록부와 장기요양기관 평가 '재난상황대응' 증빙(일자·참가자·내용)으로 출력됩니다. 응답 시간은 근무자 동의를 받아 보관하고 <b>징계·평가에 쓰지 않습니다</b>.</p>`,
     basis:['화재예방법 제37조④⑤: 노유자 시설 불시 소방훈련·결과 평가(시행령 제39조 3호)','자위소방대 표준운영 매뉴얼(TypeⅠ): 초기대응체계 주기교육(주별), 개인별 훈련참여 이력 관리','2025 장기요양기관 시설급여 평가매뉴얼 Q&A: 지표 11 재난상황대응'],
     setup(){},
@@ -780,6 +785,30 @@ const STEPS = [
         </div>`);
     } },
 
+  { id:'m6', sc:'M', time:'11월 1일(일) 10:20', title:'소방과 나눌 기록은 시설이 고릅니다 — 화재 때 정보만 항상', who:'소방안전관리자 송○철 화면',
+    what:`<p>불이 났을 때 남은 어르신의 호실·인원·거동 상태는 <b>항상</b> 관할 소방 화면에 갑니다. 생명이 걸린 정보라 끌 수 없습니다.</p><p>불이 나면 어르신과 근무자의 <b>이름 전체</b>, 근무자 <b>연락처</b>도 자동으로 소방 화면에 열립니다. 구조대가 누구를 찾아야 하는지 바로 알 수 있게 하려는 것입니다. 평소에는 이름 가운데 한 글자만 가리고(예: 이○성, 한○수) 연락처는 보이지 않습니다.</p><p>평소 기록(편성표·훈련 기록)은 <b>시설이 켠 항목만</b> 소방이 열람합니다. 공유한 기록은 화재안전조사와 장기요양기관 평가 때 증빙으로 쓸 수 있습니다. 공유하지 않은 항목은 소방 화면에 '확인 안 됨'으로 보입니다. 소방이 열람할 때마다 누가 언제 봤는지 기록이 남습니다.</p><p class="small">비화재보는 소방서가 따로 확인할 수 있는 정보라 여기서 고르지 않습니다. 현장 설문에서 평소 기록 공유는 '좋다'보다 '동의한 범위면 괜찮다'가 많아, 시설이 고르게 했습니다.</p>`,
+    basis:["설문(2026.11.26.~29., 노인학과 동문 중 요양 현장 10명): 화재 때 소방 화면 공유 '도움 된다' 9명 · 평소 기록 공유 '좋다' 4명, '시설이 동의한 범위면 괜찮다' 5명, '불이익이 걱정된다' 1명"],
+    setup(){},
+    render(){
+      const items = [
+        ['roster','편성표 · 근무표 일치 여부','오늘 누가 어느 층에서 무엇을 맡는지 · 이름은 가운데 글자 가림(예: 한○수)'],
+        ['drill','훈련 기록','최근 3개월 훈련 횟수 · 임무 확인까지 걸린 시간'],
+      ];
+      const on = items.filter(([k]) => S.share[k]).length;
+      return desk('관리자 · 관할 소방과 나눌 기록', `
+        <div class="dhead"><h3>관할 소방과 나눌 기록</h3><span class="meta">결정: 시설(소방안전관리자) · 언제든 바꿀 수 있음</span></div>
+        <div class="panel" style="border-color:var(--fire);background:var(--fire-soft)"><h4>항상 공유 · 끌 수 없음</h4>
+          <div>화재가 났을 때: 불난 곳, 남은 어르신의 호실·인원·거동 상태, 구획에 모인 인원</div>
+          <div>화재가 났을 때: <b>어르신·근무자 이름 전체, 근무자 연락처</b> (화재가 끝나면 다시 닫힘) · 평소에는 가운데 한 글자만 가림(예: 이○성)</div>
+          <div class="small">출동하는 소방대가 같은 화면을 봅니다(2-6 장면).</div></div>
+        <div class="panel"><h4>평소 기록 · 시설이 고름 (${on}/${items.length} 켬)</h4>
+          ${items.map(([k, t, d]) => `<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px">
+            <div style="flex:1;min-width:0"><b>${t}</b><div class="small">${d}</div><div class="small" style="color:var(--system)">${S.share[k] ? '공유 중 · 조사·평가 때 증빙으로 쓸 수 있음' : '공유 안 함 · 소방 화면에 \'확인 안 됨\'으로 보임'}</div></div>
+            <button class="btn sm ${S.share[k] ? 'sys' : 'ghost'}" data-share="${k}" aria-pressed="${S.share[k]}">${S.share[k] ? '공유함' : '공유 안 함'}</button></div>`).join('')}
+        </div>
+        <div class="note">소방이 열람할 때마다 기록이 남습니다(누가 · 언제 · 어느 항목). 비화재보는 소방서가 따로 확인하는 정보라 여기서 고르지 않습니다.</div>`);
+    } },
+
   /* ---------- 4. 관할 소방 ---------- */
   { id:'s1', sc:'S', time:'조사·불시 소방훈련 때(야간 예시)', title:'조사관의 두 질문에, 근무자가 앱으로 바로 답합니다', who:'조사관 질문 · 근무자 휴대폰',
     what:`<p>조사 현장에서 쓰는 질문 두 개를 앱 화면과 같게 맞춥니다.</p><p>① "지금 불이 나면 선생님 임무는?" → 오늘 임무 카드<br>② "이 층에 혼자 못 걸으시는 분은 몇 분, 어느 방?" → 층별 명단</p><p>서류를 찾는 대신 근무자가 답하고, 조사와 운영이 같은 것을 묻게 됩니다.</p>`,
@@ -787,7 +816,7 @@ const STEPS = [
     setup(){},
     render(){
       const f2 = RES.filter(r => r.floor === 2 && MOB[r.mob].help);
-      return phone('근무자 · 김○○', '20:10', S.q === 1 ? kimCardInner('view', '<button class="btn ghost" data-q="2">질문 ② 보기 ›</button>')
+      return phone('근무자 · 김○영', '20:10', S.q === 1 ? kimCardInner('view', '<button class="btn ghost" data-q="2">질문 ② 보기 ›</button>')
         : `<div class="appbar"><span class="ttl">2층 · 혼자 못 걸으시는 분</span><span class="chip">${f2.length}명</span></div>
            <div class="list">${f2.map(r => `<div class="it"><span class="room">${r.room}호</span><div style="font-weight:700">${r.name}</div>${mobTag(r)}</div>`).join('')}</div>
            <div class="appfoot"><button class="btn ghost" data-q="1">‹ 질문 ① 보기</button></div>`)
@@ -800,20 +829,44 @@ const STEPS = [
     } },
   { id:'s2', sc:'S', time:'조사·컨설팅 때', title:'기록 열람 — 서류 대신 행동 기록으로 확인합니다', who:'관할 소방 열람 화면',
     what:`<p>소방은 링크와 일회용 코드로 시설 기록을 열람합니다. 열람한 기록도 남습니다.</p><p>안전 점수 5지표(임무 인지율·신고 시간·야간 훈련 실시·야간 피난 부담·편성 공백)와 비화재보 기록(확인 2분)이 같은 숫자로 쌓여, 근무자 화면·장기요양 평가 증빙·소방 조사 자료에 함께 쓰입니다.</p>`,
-    basis:['정무헌(2020): 3급 대상물 주기적 훈련 55.8%, 미실시 이유 1위 "훈련방법을 몰라서"(25.0%)','CMS K-712(미국): 소방훈련 분기마다·근무조마다'],
+    basis:['정무헌(2020): 3급 대상물 주기적 훈련 55.8%, 미실시 이유 1위 "훈련방법을 몰라서"(25.0%)','CMS K-712(미국): 소방훈련 분기마다·근무조마다',"설문(2026.11.26.~29., 인천 예방 분야 화재안전조사 경험 직원 17명): 앱이 생기면 좋을 점 '서류 찾는 시간이 줄어든다' 11명 · '편성표가 최신인지 바로 확인' 11명"],
     setup(){},
     render(){
       return desk('관할 소방 · 시설 기록 열람(가상 숫자)', `
         <div class="dhead"><h3>${esc(FAC.name)} · 최근 3개월</h3><span class="meta">열람 기록 남음 · 참고 정보</span></div>
+        <div class="panel" style="border-color:var(--system);background:var(--system-soft)">
+          ${S.share.roster ? `<h4>편성표 최신 ✓ · 근무표와 일치</h4><div>마지막 변경 11.5(목) 15:12 · 한○수 출근 불가 → 2층 피난유도 201~204: 김○영(수락)</div><div class="small">평소에는 이름 가운데 한 글자만 가리고 연락처는 보이지 않습니다. 화재가 나면 어르신·근무자 이름 전체와 근무자 연락처가 열립니다.</div>
+          <div class="row" style="margin-top:4px"><button class="btn sys sm" data-go="m4">소방계획서 서식 바로 보기 ›</button><button class="btn ghost sm" data-go="s3">관할 시설 목록 ›</button></div>`
+          : `<h4>편성표 · 확인 안 됨</h4><div class="small">시설이 편성표를 공유하지 않았습니다(3-6 장면에서 켤 수 있음).</div>`}
+        </div>
         <div class="cols">
-          <div class="panel"><h4>임무 인지율</h4><div class="kpi num">78% <small>훈련 때 2분 안에 임무 확인 7/9명</small></div><div class="bar"><i style="width:78%"></i></div></div>
+          ${S.share.drill ? `<div class="panel"><h4>임무 인지율</h4><div class="kpi num">78% <small>훈련 때 2분 안에 임무 확인 7/9명</small></div><div class="bar"><i style="width:78%"></i></div></div>
           <div class="panel"><h4>신고 시간</h4><div class="kpi num">1분 35초 <small>훈련 평균 · 경보부터 119 신고까지</small></div><div class="small">훈련에서 잰 값</div></div>
-          <div class="panel"><h4>야간 훈련 실시</h4><div class="kpi num">3회 <small>최근 3개월 · 근무조별</small></div><div class="small">분기·근무조별 실시 현황</div></div>
+          <div class="panel"><h4>야간 훈련 실시</h4><div class="kpi num">3회 <small>최근 3개월 · 근무조별</small></div><div class="small">분기·근무조별 실시 현황</div></div>` : `<div class="panel"><h4>훈련 기록 · 확인 안 됨</h4><div class="small">시설이 훈련 기록을 공유하지 않았습니다.</div></div>`}
           <div class="panel"><h4>편성 공백</h4><div class="kpi num">0건 <small>임무 없는 근무조</small></div><div class="small">빈자리 채움 평균 4분</div></div>
           <div class="panel"><h4>야간 피난 부담</h4><div class="kpi num">5일 <small>기준 3.0명/인 초과한 밤</small></div><div class="small">인력 보강 요청 2건 첨부</div></div>
-          <div class="panel"><h4>비화재보(확인 2분)</h4><div class="kpi num">4건 <small>같은 감지기 3건</small></div><div class="small">1층 식당 감지기 교체 권고</div></div>
+          <div class="panel"><h4>비화재보(확인 2분)</h4><div class="kpi num">4건 <small>같은 감지기 3건</small></div><div class="small">1층 식당 감지기 교체 권고 · 소방서가 따로 확인하는 정보</div></div>
         </div>
         <div class="note">숫자는 가상 예시입니다. 실제 지표·목표치는 시범 운영 첫 달 기준선을 잰 뒤 정합니다.</div>`);
+    } },
+  { id:'s3', sc:'S', time:'조사 계획을 세울 때 · 로드맵 단계(시연)', title:'운영 기록이 확인되지 않는 시설을 먼저 확인합니다 — 판단은 소방서', who:'관할 소방 · 조사 계획 참고 화면',
+    what:`<p>기록이 쌓이면, 관할 소방서에 <b>어디를 먼저 확인해야 하는지</b> 알려 줍니다. 자위소방대 운영 기록이 확인되지 않는 시설이 먼저이고, <b>판단은 소방서가 합니다.</b></p><p>기록을 잘 쌓은 시설은 그 기록이 평가 증빙이 됩니다.</p><p class="small">로드맵 단계 화면입니다. 실제 서비스에서는 기록이 쌓인 뒤 AI가 순서를 제안하고, 이 시연은 아래 세 가지 규칙으로만 정렬합니다(운영 기록 확인 여부 → 편성표 마지막 변경일 → 최근 3개월 훈련 기록).</p>`,
+    basis:["설문(2026.11.26.~29., 인천 예방 분야 화재안전조사 경험 직원 17명): 운영 기록이 확인되지 않는 시설을 조사 대상으로 먼저 고르는 데 참고 — '선정에 도움' 9명 · '참고 자료로 쓸 만함' 5명 · '잘 모르겠다' 3명 · '필요 없다' 0명"],
+    setup(){},
+    render(){
+      const rows = [
+        ['가상 ◇◇요양원','확인 안 됨','—','—','먼저 확인'],
+        ['가상 △△요양원','94일 전','근무표와 다름','없음','먼저 확인'],
+        ['가상 ☆☆주간보호센터','21일 전','일치','1회',''],
+        ['가상 □□요양병원','3일 전','일치','2회',''],
+        [FAC.name, S.share.roster ? '11.5 15:12' : '확인 안 됨', S.share.roster ? '일치' : '—', S.share.drill ? '3회' : '확인 안 됨', S.share.roster && S.share.drill ? '기록 양호' : '먼저 확인'],
+      ];
+      return desk('관할 소방 · 조사 계획 참고(가상 시설·가상 숫자)', `
+        <div class="dhead"><h3>관할 피난약자시설 · 자위소방대 운영 기록</h3><span class="meta">참고 정보 · 판단은 소방서</span></div>
+        <div class="tblwrap"><table class="t"><thead><tr><th>시설</th><th>편성표 마지막 변경</th><th>근무표와 일치</th><th class="c">최근 3개월 훈련</th><th>참고</th></tr></thead><tbody>
+          ${rows.map(r => `<tr class="${r[4] === '먼저 확인' ? 'chg' : ''}"><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="c">${esc(r[3])}</td><td>${r[4] ? `<span class="chip ${r[4] === '기록 양호' ? 'ok' : 'warn'}">${esc(r[4])}</span>` : ''}</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="note">조사 대상과 순서는 소방서가 정합니다. 이 화면은 참고 순서만 보여 줍니다.</div>`);
     } },
 ];
 
@@ -821,9 +874,9 @@ const STEPS = [
 function fillEntries(){
   if (S.entries.length >= 3) return;
   S.entries = [
-    { room:'201', name:'이○○', mob:'bed', time:'04:31', by:'김○○', src:'201호 한 분 침상째, 구조 필요' },
-    { room:'202', name:'박○○', mob:'wheel', time:'04:32', by:'김○○', src:'202호 휠체어 한 분 남았어요' },
-    { room:'203', name:'최○○', mob:'assist', time:'04:33', by:'김○○', src:'203호 부축 필요한 분 한 명 남음' },
+    { room:'201', name:'이○성', mob:'bed', time:'04:31', by:'김○영', src:'201호 한 분 침상째, 구조 필요' },
+    { room:'202', name:'박○자', mob:'wheel', time:'04:32', by:'김○영', src:'202호 휠체어 한 분 남았어요' },
+    { room:'203', name:'최○숙', mob:'assist', time:'04:33', by:'김○영', src:'203호 부축 필요한 분 한 명 남음' },
   ];
 }
 function boardInner(fireDept){
@@ -833,11 +886,11 @@ function boardInner(fireDept){
     <div class="dhead"><h3>${fireDept ? '출동 중 · ' : ''}${esc(FAC.name)}</h3><span class="live">${fireDept ? '관계인 화면과 실시간 동기화(시연)' : '관할 소방서와 실시간 공유 중(시연)'}</span></div>
     <div class="meta small">${esc(FAC.addr)} · 갱신 04:33:12</div>
     <div class="cols">
-      <div class="panel" style="border-color:var(--fire);background:var(--fire-soft)"><h4>화점</h4><div class="kpi" style="color:var(--fire)">1층 사무실</div><div class="small">04:24 감지기 '화재' · 04:24:40 윤○○ 실제 화재 확인 · 04:25 119 신고</div></div>
+      <div class="panel" style="border-color:var(--fire);background:var(--fire-soft)"><h4>화점</h4><div class="kpi" style="color:var(--fire)">1층 사무실</div><div class="small">04:24 감지기 '화재' · 04:24:40 윤○경 실제 화재 확인 · 04:25 119 신고</div></div>
       <div class="panel" style="border-color:var(--fire)"><h4>구조 요함</h4><div class="kpi num" style="color:var(--fire)">${left}명</div><div class="small">2층 ${S.entries.map(e => e.room).join('·')}호</div></div>
-      <div class="panel"><h4>근무자</h4><div class="small">윤○○ · 1층 현관 밖 집결지<br>김○○ · 2층 동편 구획<br>비상 호출: 임○○ 출발 04:26</div></div>
+      <div class="panel"><h4>근무자</h4><div class="small">윤○경 · 1층 현관 밖 집결지<br>김○영 · 2층 동편 구획<br>비상 호출: 임○호 출발 04:26</div>${fireDept ? '<div class="small" style="color:var(--fire)">화재 중 · 근무자·어르신 이름 전체, 근무자 연락처 열림</div>' : ''}</div>
     </div>
-    <div class="floor"><span class="fl">1층</span><div><b>${f1}/${f1} 밖으로 대피</b><div class="small">04:30 윤○○ 입력 · 현관 밖 집결지</div></div><span class="chip ok">완료</span></div>
+    <div class="floor"><span class="fl">1층</span><div><b>${f1}/${f1} 밖으로 대피</b><div class="small">04:30 윤○경 입력 · 현관 밖 집결지</div></div><span class="chip ok">완료</span></div>
     <div class="floor alert"><span class="fl">2층</span><div><b>${left}명 남음</b> · 동편 구획에 ${f2 - left}명 대기(수평피난)<div class="small">서편 복도 방화문 닫힘 04:27</div></div><span class="chip fire">구조 요함</span></div>
     <div class="panel"><h4>2층 남은 분 ${left}명 ${fireDept ? '(눌러서 펼친 상태)' : ''}</h4>
       <div class="list">${S.entries.map(e => `<div class="it"><span class="room">${e.room}호</span><div><b>${e.name}</b><div class="small">${e.time} ${e.by} 입력</div></div><span class="mob ${e.mob}">${MOB[e.mob].label}</span></div>`).join('')}</div></div>
@@ -860,7 +913,8 @@ function render(){
     <div class="basis"><b>근거 · 서식</b>${st.basis.map(b => `<span>· ${esc(b)}</span>`).join('')}</div>
     <div class="legend"><span><i class="sw sys"></i>시스템(AI·규칙)이 한 일</span><span><i class="sw hum"></i>사람이 하는 일</span><span><i class="sw chg"></i>오늘 바뀐 것</span><span><i class="sw fir"></i>화재·경고</span></div>
     <div class="nav"><button data-nav="-1" ${cur === 0 ? 'disabled' : ''}>‹ 이전</button><button class="next" data-nav="1" ${cur === STEPS.length - 1 ? 'disabled' : ''}>다음 ›</button></div>`;
-  $('#devices').innerHTML = st.render();
+  $('#devices').innerHTML = st.sc === 'F' ? unmask(st.render()) : st.render();
+  if (st.sc === 'F') $('#guide').innerHTML = unmask($('#guide').innerHTML);
   renderTabs();
   clearInterval(timer);
   if (st.id === 'f1' && !S.realFire){
@@ -886,10 +940,11 @@ document.addEventListener('click', e => {
   if (t.dataset.cap){ S.cap = t.dataset.cap; toast('체력 신고를 바꿨습니다: ' + CAP[S.cap]); render(); return; }
   if (t.dataset.form){ S.form = t.dataset.form; render(); return; }
   if (t.dataset.q){ S.q = +t.dataset.q; render(); return; }
+  if (t.dataset.share){ const k = t.dataset.share; S.share[k] = !S.share[k]; toast((S.share[k] ? '공유를 켰습니다: ' : '공유를 껐습니다: ') + t.closest('div').querySelector('b').textContent); render(); return; }
   if (t.dataset.say){ S.draft = { ...parseUtterance(t.dataset.say), src: t.dataset.say }; render(); return; }
   const act = t.dataset.act;
   if (act === 'accept'){ S.accepted = true; toast('수락 · 15:12 · 임무 카드가 갱신됐습니다'); render(); }
-  else if (act === 'decline'){ toast('다음 후보에게 넘깁니다(시연에서는 김○○ 수락으로 진행)'); }
+  else if (act === 'decline'){ toast('다음 후보에게 넘깁니다(시연에서는 김○영 수락으로 진행)'); }
   else if (act === 'checkin'){ S.checkedIn = true; go('w3'); }
   else if (act === 'confirm'){ S.confirmed = true; toast('임무 확인 기록됨 · 19:52'); render(); }
   else if (act === 'speak'){ try { if (!('speechSynthesis' in window)) { toast('이 브라우저는 읽어 주기를 지원하지 않습니다'); return; } const u = new SpeechSynthesisUtterance(KIM_SPEECH); u.lang = 'ko-KR'; u.rate = 0.95; speechSynthesis.cancel(); speechSynthesis.speak(u); toast('카드를 읽어 드립니다'); } catch(err) { toast('읽어 주기를 시작하지 못했습니다'); } }
@@ -905,10 +960,10 @@ document.addEventListener('click', e => {
   else if (act === 'send'){ const d = S.draft; if (!d || !d.room || !d.known) return;
     const times = ['04:31','04:32','04:33','04:34','04:35'];
     const person = d.person || RES.find(r => r.room === d.room && MOB[r.mob].help) || { name:'(이름 확인 필요)', mob: d.mob || 'assist' };
-    S.entries.push({ room:d.room, name:person.name, mob:d.mob || person.mob, time:times[Math.min(S.entries.length, 4)], by:'김○○', src:d.src });
+    S.entries.push({ room:d.room, name:person.name, mob:d.mob || person.mob, time:times[Math.min(S.entries.length, 4)], by:'김○영', src:d.src });
     S.draft = null; toast(d.room + '호 입력 · 관계인·소방 화면에 올라갔습니다'); render(); }
   else if (act === 'redo'){ S.draft = null; render(); }
-  else if (act === 'fixparse'){ S.parseFixed = true; toast('두 칸을 확인했습니다: 문○○ 10일 야간, 배○○ 12일 주간'); render(); }
+  else if (act === 'fixparse'){ S.parseFixed = true; toast('두 칸을 확인했습니다: 문○희 10일 야간, 배○민 12일 주간'); render(); }
   else if (act === 'drill'){
     S.drill = { running:true, done:false, resp:[] }; render();
     const plan = planNight(20); const secs = { yoon:38, han:65, kim:162 };
