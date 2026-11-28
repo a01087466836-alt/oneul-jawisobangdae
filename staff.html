@@ -14,18 +14,19 @@
 }
 :root[data-size="2"]{--fs:24px}
 :root[data-size="3"]{--fs:29px}
+:root[data-size="4"]{--fs:35px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:var(--fs);line-height:1.5;-webkit-text-size-adjust:100%}
 .wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .top .ttl{flex:1;min-width:0;font-weight:800;font-size:16px;line-height:1.25;white-space:nowrap}
 .top .ttl small{display:block;font-weight:500;color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis}
-.sz{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.sz button{border:0;background:#fff;color:var(--ink);font-weight:800;min-width:44px;min-height:44px;padding:0 8px;font-size:17px;cursor:pointer}
+.sz{order:3;flex:1 1 100%;display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.sz button{flex:1;border:0;background:#fff;color:var(--ink);font-weight:800;min-height:48px;padding:0 6px;font-size:17px;cursor:pointer}
 .sz button+button{border-left:2px solid var(--line)}
 .sz button[aria-pressed="true"]{background:var(--main);color:#fff}
-.sz .b2{font-size:20px}.sz .b3{font-size:23px}
+.sz .b2{font-size:20px}.sz .b3{font-size:23px}.sz .b4{font-size:26px}
 .say{border:2px solid var(--line);background:#fff;border-radius:12px;min-width:48px;min-height:48px;font-size:22px;cursor:pointer}
 .say[aria-pressed="true"]{background:var(--warn-bg);border-color:var(--warn)}
 main{flex:1;padding:16px 0 8px}
@@ -34,7 +35,7 @@ p{margin:0 0 12px}
 .sub{color:var(--sub);font-size:.85em}
 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
 .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85em;color:var(--sub);margin-bottom:10px}
-.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.8em;font-weight:800;background:var(--warn-bg);color:var(--warn)}
+.chip{display:inline-block;white-space:nowrap;flex:none;border-radius:999px;padding:2px 12px;font-size:.8em;font-weight:800;background:var(--warn-bg);color:var(--warn)}
 .chip.ok{background:var(--ok-bg);color:var(--ok)}
 .chip.fire{background:var(--fire);color:#fff}
 .line{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
@@ -51,7 +52,7 @@ p{margin:0 0 12px}
 .pick{display:flex;flex-direction:column;gap:12px}
 .pick button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--ink)}
 .pick button b{display:block}
-.pick .p1{font-size:20px}.pick .p2{font-size:24px}.pick .p3{font-size:29px}
+.pick .p1{font-size:20px}.pick .p2{font-size:24px}.pick .p3{font-size:29px}.pick .p4{font-size:35px}
 .fireMode{background:var(--fire-bg)}
 .fireMode .card{border-color:var(--fire)}
 .fireMode .k{background:var(--fire)}
@@ -74,6 +75,7 @@ footer a{color:var(--main);font-weight:700}
       <button class="b1" data-size="1" aria-label="글씨 보통">가</button>
       <button class="b2" data-size="2" aria-label="글씨 크게">가+</button>
       <button class="b3" data-size="3" aria-label="글씨 아주 크게">가++</button>
+      <button class="b4" data-size="4" aria-label="글씨 가장 크게">가+++</button>
     </div>
     <button class="say" id="say" aria-label="소리로 읽어 주기" aria-pressed="false" hidden>🔈</button>
   </div>
@@ -133,12 +135,13 @@ footer a{color:var(--main);font-weight:700}
 
   var SCREENS = {
     start: function(){
-      return { speak:'글씨 크기를 골라 주세요. 보통, 크게, 아주 크게 중에서 고르시면 됩니다.',
-        html:'<h1>글씨 크기를 골라 주세요</h1><p class="sub">한 번 고르면 이 휴대폰이 기억합니다. 위의 가 · 가+ · 가++ 로 언제든 바꿀 수 있습니다.</p>'+
+      return { speak:'글씨 크기를 골라 주세요. 보통, 크게, 아주 크게, 가장 크게 중에서 고르시면 됩니다.',
+        html:'<h1>글씨 크기를 골라 주세요</h1><p class="sub">한 번 고르면 이 휴대폰이 기억합니다. 위의 가 · 가+ · 가++ · 가+++ 로 언제든 바꿀 수 있습니다.</p>'+
         '<div class="pick">'+
         '<button class="p1" data-act="pick" data-n="1"><b>보통</b>오늘 내 임무</button>'+
         '<button class="p2" data-act="pick" data-n="2"><b>크게</b>오늘 내 임무</button>'+
         '<button class="p3" data-act="pick" data-n="3"><b>아주 크게</b>오늘 내 임무</button>'+
+        '<button class="p4" data-act="pick" data-n="4"><b>가장 크게</b>오늘 내 임무</button>'+
         '</div>' };
     },
     door: function(){
@@ -226,7 +229,7 @@ footer a{color:var(--main);font-weight:700}
 
   if (canSpeak) sayBtn.hidden = false;
   var saved = store.get('ojs-size');
-  setSize(saved === '2' || saved === '3' ? saved : '1');
+  setSize(saved === '2' || saved === '3' || saved === '4' ? saved : '1');
   if (store.get('ojs-picked') === '1') S.screen = 'door';
   render();
 })();
