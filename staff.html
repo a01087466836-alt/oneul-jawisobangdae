@@ -60,6 +60,11 @@ p{margin:0 0 12px}
 .banner small{display:block;font-weight:500;opacity:.9}
 .note{background:var(--ok-bg);color:var(--ok);border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:12px}
 .note.warn{background:var(--warn-bg);color:var(--warn)}
+.call{background:#fff;border:2px solid var(--fire);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.call .lbl{font-weight:800;color:var(--fire);margin-bottom:6px}
+.call .say{line-height:1.5;margin-bottom:12px}
+.call .btn{width:100%}
+.full{color:var(--fire);font-weight:700;font-size:.85em;margin:-4px 0 12px}
 .clock{font-variant-numeric:tabular-nums;font-size:1.6em;font-weight:800;text-align:center;margin:6px 0 10px;color:var(--fire)}
 footer{border-top:1px solid var(--line);padding:12px 0 20px;font-size:15px;color:var(--sub);line-height:1.5}
 footer a{color:var(--main);font-weight:700}
@@ -122,14 +127,16 @@ footer a{color:var(--main);font-weight:700}
       window.speechSynthesis.speak(u);
     } catch(e){}
   }
-  function linesText(prefix){
+  function linesText(prefix, full){
     var t = prefix ? prefix+' ' : '';
-    for (var i=0;i<LINES.length;i++) t += (i+1)+'번, '+LINES[i].h+'. '+LINES[i].d+' ';
+    for (var i=0;i<LINES.length;i++) t += (i+1)+'번, '+LINES[i].h+'. '+(full ? unmask(LINES[i].d) : LINES[i].d)+' ';
     return t;
   }
-  function linesHtml(){
+  var FULL = { '윤○경':'윤미경', '김○영':'김수영', '송○철':'송현철' };
+  function unmask(t){ for (var k in FULL) t = t.split(k).join(FULL[k]); return t; }
+  function linesHtml(full){
     var h = '';
-    for (var i=0;i<LINES.length;i++) h += '<div class="line"><span class="k">'+(i+1)+'</span><div><div class="h">'+esc(LINES[i].h)+'</div><div class="d">'+esc(LINES[i].d)+'</div></div></div>';
+    for (var i=0;i<LINES.length;i++) h += '<div class="line"><span class="k">'+(i+1)+'</span><div><div class="h">'+esc(LINES[i].h)+'</div><div class="d">'+esc(full ? unmask(LINES[i].d) : LINES[i].d)+'</div></div></div>';
     return h;
   }
 
@@ -167,7 +174,10 @@ footer a{color:var(--main);font-weight:700}
     fire: function(){
       var arrived = S.arrivedSec !== null;
       var html = '<div class="banner">화재 연습 · 실제 화재가 아닙니다<small>매일 출근 때 본 바로 그 임무입니다.</small></div>'+
-        '<div class="card"><h1>지금 내 임무</h1>'+linesHtml()+'</div>';
+        '<div class="call"><div class="lbl">119 신고 도우미 · 이 문장을 그대로 읽으세요</div>'+
+        '<div class="say">"여기는 <b>인천광역시 ○○구 ○○로 00(가상 주소)</b>, 가상 ○○요양원입니다. <b>1층 사무실</b>에서 불이 났습니다. 입소 어르신 19명, 근무자 2명입니다. <b>2층에 혼자 못 걸으시는 분이 4명</b> 계십니다."</div>'+
+        (S.called ? '<div class="note warn">연습이라 실제로 걸리지 않았습니다. 실제 서비스에서는 이 버튼을 누르면 바로 119로 전화가 걸립니다.</div>' : '<button class="btn fire" data-act="call119">📞 119 전화 걸기 (연습: 실제로 걸리지 않음)</button>')+'</div>'+
+        '<div class="card"><h1>지금 내 임무</h1><p class="full">화재 중 · 이름 전체가 보입니다</p>'+linesHtml(true)+'</div>';
       if (!arrived){
         html += '<div class="clock" id="clock">0초</div><div class="btns"><button class="btn fire" data-act="arrive">위치에 도착했습니다</button></div>';
       } else {
@@ -175,7 +185,7 @@ footer a{color:var(--main);font-weight:700}
           '<p class="sub">실제 서비스에서는 이 시간이 훈련 기록으로 남아 관리자 화면과 소방계획서 서식에 쓰입니다.</p>'+
           '<div class="btns"><button class="btn main" data-act="home">처음 화면으로</button></div>';
       }
-      return { speak: arrived ? '도착이 기록되었습니다. 걸린 시간 '+S.arrivedSec+'초입니다.' : linesText('화재 연습입니다. 실제 화재가 아닙니다.'), html: html, fireMode:true };
+      return { speak: arrived ? '도착이 기록되었습니다. 걸린 시간 '+S.arrivedSec+'초입니다.' : '화재 연습입니다. 실제 화재가 아닙니다. 119 신고 문장입니다. 여기는 인천광역시 ○○구 ○○로 00, 가상 ○○요양원입니다. 1층 사무실에서 불이 났습니다. 입소 어르신 19명, 근무자 2명입니다. 2층에 혼자 못 걸으시는 분이 4명 계십니다. '+linesText('지금 내 임무입니다.', true), html: html, fireMode:true };
     },
     swap: function(){
       var html;
@@ -218,7 +228,8 @@ footer a{color:var(--main);font-weight:700}
     if (act === 'pick'){ setSize(t.getAttribute('data-n')); store.set('ojs-picked','1'); S.screen='door'; }
     else if (act === 'checkin'){ S.checkedInAt = now(); S.screen='duty'; }
     else if (act === 'confirm'){ S.confirmedAt = now(); }
-    else if (act === 'fire'){ S.fireStart = Date.now(); S.arrivedSec = null; S.screen='fire'; }
+    else if (act === 'fire'){ S.fireStart = Date.now(); S.arrivedSec = null; S.called = false; S.screen='fire'; }
+    else if (act === 'call119'){ S.called = true; render(); return; }
     else if (act === 'arrive'){ S.arrivedSec = Math.max(1, Math.round((Date.now()-S.fireStart)/1000)); }
     else if (act === 'swap'){ S.swapSent = false; S.screen='swap'; }
     else if (act === 'swapSend'){ S.swapSent = true; }
