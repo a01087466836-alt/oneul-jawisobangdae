@@ -695,7 +695,7 @@ const STEPS = [
       const p = planNight(KIM_NIGHT, ['han']); const w = judge(p, S.threshold); const mv = p.moves[0];
       const rows = p.working.map(s => `<tr class="${s.moved.length ? 'chg' : ''}"><td>${STAFF[s.id].name}</td><td>${s.label}</td><td>${s.tasks.join(' · ')}</td><td>${s.rooms.length ? s.rooms[0] + '~' + s.rooms[s.rooms.length - 1] + '호' : '—'}</td><td>${s.moved.length ? '빈자리 대신(' + STAFF[s.moved[0].from].name + ')' : ''}</td></tr>`).join('');
       return desk('관리자 · 오늘(11월 5일) 편성', `
-        <div class="dhead"><h3>오늘 야간 편성 · A조</h3><span class="meta">20:00~08:00 · 확정 권한: 소방안전관리자</span></div>
+        <div class="dhead"><h3>오늘 야간 편성 · A조</h3><span class="meta">20:00~08:00 · 확정: 소방안전관리자 또는 운영 관리자</span></div>
         <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
           <div class="panel"><h4>초기대응체계(오늘 근무자 기준)</h4>
             <div class="tblwrap"><table class="t"><thead><tr><th>근무자</th><th>위치</th><th>임무</th><th>피난유도 담당</th><th>변경</th></tr></thead><tbody>${rows}<tr><td style="color:var(--muted)">${STAFF.han.name}</td><td colspan="4" style="color:var(--muted)">15:08 출근 불가</td></tr></tbody></table></div>
